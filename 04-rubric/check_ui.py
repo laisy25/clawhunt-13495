@@ -727,11 +727,12 @@ def main() -> int:
             page.screenshot(path=str(shots_dir / "ui-1920x1080-C11-lunar.png"))
             select_case(page, "C07")
             page.wait_for_timeout(200)
-            page.locator('[data-testid="play-toggle"]').click()
-            page.wait_for_timeout(380)
-            page.screenshot(path=str(shots_dir / "ui-1920x1080-C07-playing.png"))
-            page.locator('[data-testid="play-toggle"]').click()
-            page.wait_for_timeout(150)
+            # Deterministic replay frame: the projectile and trail at t = 0.4 s.
+            # Play/pause motion itself is covered by F6; this frame keeps the
+            # visual evidence stable across runs.
+            page.evaluate("window.DragLineDebug.setTime(0.4)")
+            page.wait_for_timeout(100)
+            page.screenshot(path=str(shots_dir / "ui-1920x1080-C07-replay.png"))
             page.evaluate("window.DragLineDebug.setTime(0.9)")
 
             # ---------- F1 at the end, over all requests made by the full run ----------

@@ -12,7 +12,7 @@ python -m http.server 4173
 
 打开 <http://127.0.0.1:4173/03-reference/>。
 
-> 必须从仓库根目录启动：页面会读取 `../02-inputs/cases.json` 与 `../02-inputs/tokens.json`。如果直接双击 `index.html`（`file://`）或把 `03-reference` 单独当服务器根，浏览器会阻止/找不到这些文件；页面会显示可操作的错误提示。参考成品也可以在站点内带一份内容一致的 `cases.json`/`tokens.json` 后独立部署，但本仓库不复制数据，保持 `02-inputs` 单一来源。
+> 必须从仓库根目录启动：页面会读取 `../02-inputs/cases.json` 与 `../02-inputs/tokens.json`。如果直接双击 `index.html`（`file://`）或把 `03-reference` 单独当服务器根，浏览器会阻止/找不到这些文件；页面会显示可操作的错误提示（`file://` 由不依赖模块加载的内联静态脚本显示）。参考成品也可以在站点内带一份内容一致的 `cases.json`/`tokens.json` 后独立部署，但本仓库不复制数据，保持 `02-inputs` 单一来源。
 
 默认载入 **C07**（顺风 + 挡墙，单解）。可用查询参数固定截图状态：
 

@@ -1,6 +1,6 @@
 {
   "tool": "04-rubric/check_ui.py",
-  "generatedAt": "2026-12-28T09:11:35.792235+00:00",
+  "generatedAt": "2026-12-28T09:41:55.794479+00:00",
   "environment": {
     "python": "3.14.0",
     "playwright": "1.62.0",
@@ -12,7 +12,7 @@
     ]
   },
   "testedFiles": {
-    "03-reference/index.html": "e9ed80086792805308e4955c89d55675952ca3dc43b508e991d6814f3b490d94",
+    "03-reference/index.html": "2a61e111e42e859589108fad7efcbdb6527197ebaaa4fde573552685eb440f8f",
     "03-reference/styles.css": "2bd678cb8c240c1478407b615adbc0a3af3c295e700bf834b6900dbd303493a7",
     "03-reference/src/app.js": "edac2edf75bbec1a1adf6249dec85dbb76eba41f91e3c6240c6eb457742a32bd",
     "03-reference/src/physics.js": "93c19c9d12a800ab92005b1312e1099f27391d951323a3cae880344dc0730950",
@@ -525,9 +525,9 @@
         "stepForward": 0.504166667,
         "stepBack": 0.5,
         "playingMid": true,
-        "pausedAt": 0.977800000011921,
+        "pausedAt": 0.95839999998808,
         "playingAfter": false,
-        "tStill": 0.977800000011921,
+        "tStill": 0.95839999998808,
         "tScrub": 1,
         "telemetryAt1": {
           "t": 1.0,
@@ -603,13 +603,13 @@
         "requestFailed": [],
         "badResponses": [],
         "requests": [
-          "http://127.0.0.1:54236/03-reference/?case=C07&t=0.9",
-          "http://127.0.0.1:54236/03-reference/styles.css",
-          "http://127.0.0.1:54236/03-reference/src/app.js",
-          "http://127.0.0.1:54236/03-reference/src/physics.js",
-          "http://127.0.0.1:54236/03-reference/src/render.js",
-          "http://127.0.0.1:54236/02-inputs/cases.json",
-          "http://127.0.0.1:54236/02-inputs/tokens.json"
+          "http://127.0.0.1:56830/03-reference/?case=C07&t=0.9",
+          "http://127.0.0.1:56830/03-reference/styles.css",
+          "http://127.0.0.1:56830/03-reference/src/app.js",
+          "http://127.0.0.1:56830/03-reference/src/physics.js",
+          "http://127.0.0.1:56830/03-reference/src/render.js",
+          "http://127.0.0.1:56830/02-inputs/cases.json",
+          "http://127.0.0.1:56830/02-inputs/tokens.json"
         ],
         "localOnly": true,
         "apiPresent": true
@@ -643,7 +643,7 @@
     "ui-1280x720-C07.png",
     "ui-1920x1080-C03-blocked.png",
     "ui-1920x1080-C04-none.png",
-    "ui-1920x1080-C07-playing.png",
+    "ui-1920x1080-C07-replay.png",
     "ui-1920x1080-C07.png",
     "ui-1920x1080-C11-lunar.png"
   ]

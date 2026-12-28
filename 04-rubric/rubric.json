@@ -30,7 +30,7 @@
         "id": "V4",
         "title": "轨迹层级、标注与回放动效",
         "condition": "The current trajectory is a bright solid line; solution trajectories are dashed; low is cyan, high is amber, blocked is red; the current projectile has a visible trail; the legend matches the canvas; playback moves the projectile smoothly and pause/scrub/step do not jump or flicker.",
-        "check": "04-rubric/evidence/visual-review.md plus ui-1920x1080-C07-playing.png; timeline behaviour is also checked by F6",
+        "check": "04-rubric/evidence/visual-review.md plus ui-1920x1080-C07-replay.png; timeline behaviour is also checked by F6",
         "automated": false
       },
       {

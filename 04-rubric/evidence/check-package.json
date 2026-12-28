@@ -1,6 +1,6 @@
 {
   "tool": "04-rubric/check_package.mjs",
-  "generatedAt": "2026-12-28T09:12:05.414Z",
+  "generatedAt": "2026-12-28T09:43:08.903Z",
   "node": "v24.14.0",
   "requiredFiles": 43,
   "counts": {
@@ -19,7 +19,7 @@
       "none": 2
     }
   },
-  "packageFingerprint": "a53e031326ecfa85aee7e303cc50f145a9d2ca7962453123602811df7d3a90c8",
+  "packageFingerprint": "0c2183c323964092c96f10ed44a78fedd46ad89f6baa1a2229cf4b9bede89801",
   "checks": [
     "all package-structure checks passed"
   ],

@@ -218,6 +218,28 @@
   <div id="toast" role="status" aria-live="polite"></div>
   <div id="loadError" class="load-error" hidden></div>
 
+  <script>
+    // file:// cannot load ES modules or fetch ../02-inputs/*.  app.js itself
+    // never runs in that case, so this inline fallback is intentionally a
+    // classic script.  It only shows the helpful overlay; all normal
+    // behaviour lives in the module below.
+    if (window.location.protocol === 'file:') {
+      var fileError = document.getElementById('loadError');
+      if (fileError) {
+        fileError.hidden = false;
+        fileError.textContent = [
+          'DragLine 需要通过本地静态服务器运行。',
+          '',
+          '请在仓库根目录执行：',
+          '  python -m http.server 4173',
+          '然后打开：',
+          '  http://127.0.0.1:4173/03-reference/',
+          '',
+          '直接以 file:// 打开时，浏览器会阻止 ES module 与数据文件请求。'
+        ].join('\n');
+      }
+    }
+  </script>
   <script type="module" src="./src/app.js"></script>
 </body>
 </html>
