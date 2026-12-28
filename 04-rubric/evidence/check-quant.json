@@ -1,0 +1,801 @@
+{
+  "tool": "04-rubric/check_quant.mjs",
+  "version": "1.0.0",
+  "generatedAt": "2026-12-28T09:11:54.406Z",
+  "environment": {
+    "node": "v24.14.0",
+    "platform": "win32",
+    "arch": "x64"
+  },
+  "testedFiles": {
+    "03-reference/src/physics.js": "93c19c9d12a800ab92005b1312e1099f27391d951323a3cae880344dc0730950",
+    "02-inputs/cases.json": "d840efeae9c5b80531c401c0a33b5adab6fca201f134e7ae75dcc84fc12b725d",
+    "04-rubric/golden.json": "5194a5f110554cdc73405f474369fe2af42302e4cefc27679467b91df7a1eb51"
+  },
+  "thresholds": {
+    "Q1": {
+      "range": 0.000001,
+      "flightTime": 0.000001,
+      "apexY": 0.000001,
+      "impactSpeed": 0.000001,
+      "impactAngleDeg": 0.0001
+    },
+    "Q2": {
+      "exact": true
+    },
+    "Q3": {
+      "angleDeg": 0.01
+    },
+    "Q4": {
+      "clearanceM": 0.005,
+      "blockedExact": true
+    },
+    "Q5": {
+      "range": 0.001,
+      "flightTime": 0.001,
+      "apexY": 0.001,
+      "impactSpeed": 0.001
+    },
+    "Q6": {
+      "impactSpeed": 0.001
+    },
+    "Q7": {
+      "exactJson": true
+    }
+  },
+  "checks": [
+    {
+      "id": "Q1",
+      "title": "真空解析解对照",
+      "pass": true,
+      "detail": {
+        "worst": {
+          "range": 1.0018652574217413e-12,
+          "flightTime": 8.970602038971265e-14,
+          "apexY": 1.5631940186722204e-13,
+          "impactSpeed": 7.105427357601002e-15,
+          "impactAngleDeg": 2.842170943040401e-14
+        },
+        "rows": [
+          {
+            "thetaDeg": 10,
+            "diff": {
+              "range": 1.5631940186722204e-13,
+              "flightTime": 3.9968028886505635e-15,
+              "apexY": 2.6645352591003757e-15,
+              "impactSpeed": 0,
+              "impactAngleDeg": 1.5987211554602254e-14
+            }
+          },
+          {
+            "thetaDeg": 25,
+            "diff": {
+              "range": 7.744915819785092e-13,
+              "flightTime": 1.2434497875801753e-14,
+              "apexY": 2.220446049250313e-14,
+              "impactSpeed": 7.105427357601002e-15,
+              "impactAngleDeg": 1.7763568394002505e-14
+            }
+          },
+          {
+            "thetaDeg": 45,
+            "diff": {
+              "range": 9.521272659185342e-13,
+              "flightTime": 8.970602038971265e-14,
+              "apexY": 7.460698725481052e-14,
+              "impactSpeed": 7.105427357601002e-15,
+              "impactAngleDeg": 2.842170943040401e-14
+            }
+          },
+          {
+            "thetaDeg": 60,
+            "diff": {
+              "range": 1.0018652574217413e-12,
+              "flightTime": 8.526512829121202e-14,
+              "apexY": 1.2789769243681803e-13,
+              "impactSpeed": 3.552713678800501e-15,
+              "impactAngleDeg": 0
+            }
+          },
+          {
+            "thetaDeg": 80,
+            "diff": {
+              "range": 1.3855583347321954e-13,
+              "flightTime": 5.3290705182007514e-14,
+              "apexY": 1.5631940186722204e-13,
+              "impactSpeed": 0,
+              "impactAngleDeg": 1.4210854715202004e-14
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "Q2",
+      "title": "12 工况状态分类",
+      "pass": true,
+      "detail": {
+        "rows": [
+          {
+            "id": "C01",
+            "status": "dual",
+            "expected": "dual",
+            "pass": true
+          },
+          {
+            "id": "C02",
+            "status": "single",
+            "expected": "single",
+            "pass": true
+          },
+          {
+            "id": "C03",
+            "status": "blocked",
+            "expected": "blocked",
+            "pass": true
+          },
+          {
+            "id": "C04",
+            "status": "none",
+            "expected": "none",
+            "pass": true
+          },
+          {
+            "id": "C05",
+            "status": "dual",
+            "expected": "dual",
+            "pass": true
+          },
+          {
+            "id": "C06",
+            "status": "dual",
+            "expected": "dual",
+            "pass": true
+          },
+          {
+            "id": "C07",
+            "status": "single",
+            "expected": "single",
+            "pass": true
+          },
+          {
+            "id": "C08",
+            "status": "dual",
+            "expected": "dual",
+            "pass": true
+          },
+          {
+            "id": "C09",
+            "status": "blocked",
+            "expected": "blocked",
+            "pass": true
+          },
+          {
+            "id": "C10",
+            "status": "none",
+            "expected": "none",
+            "pass": true
+          },
+          {
+            "id": "C11",
+            "status": "dual",
+            "expected": "dual",
+            "pass": true
+          },
+          {
+            "id": "C12",
+            "status": "single",
+            "expected": "single",
+            "pass": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "Q3",
+      "title": "命中根角",
+      "pass": true,
+      "detail": {
+        "worstAngleDiffDeg": 0,
+        "rows": [
+          {
+            "id": "C01",
+            "roots": [
+              28.89605167965965,
+              63.39455836297881
+            ],
+            "expected": [
+              28.89605167965965,
+              63.39455836297881
+            ],
+            "maxDiff": 0,
+            "pass": true
+          },
+          {
+            "id": "C02",
+            "roots": [
+              28.89605167965965,
+              63.39455836297881
+            ],
+            "expected": [
+              28.89605167965965,
+              63.39455836297881
+            ],
+            "maxDiff": 0,
+            "pass": true
+          },
+          {
+            "id": "C03",
+            "roots": [
+              28.89605167965965,
+              63.39455836297881
+            ],
+            "expected": [
+              28.89605167965965,
+              63.39455836297881
+            ],
+            "maxDiff": 0,
+            "pass": true
+          },
+          {
+            "id": "C04",
+            "roots": [],
+            "expected": [],
+            "maxDiff": 0,
+            "pass": true
+          },
+          {
+            "id": "C05",
+            "roots": [
+              30.544297390792053,
+              56.08477519929511
+            ],
+            "expected": [
+              30.544297390792053,
+              56.08477519929511
+            ],
+            "maxDiff": 0,
+            "pass": true
+          },
+          {
+            "id": "C06",
+            "roots": [
+              21.176838335322827,
+              54.56821913185422
+            ],
+            "expected": [
+              21.176838335322827,
+              54.56821913185422
+            ],
+            "maxDiff": 0,
+            "pass": true
+          },
+          {
+            "id": "C07",
+            "roots": [
+              30.544297390792053,
+              56.08477519929511
+            ],
+            "expected": [
+              30.544297390792053,
+              56.08477519929511
+            ],
+            "maxDiff": 0,
+            "pass": true
+          },
+          {
+            "id": "C08",
+            "roots": [
+              22.137161847280368,
+              55.89054575831142
+            ],
+            "expected": [
+              22.137161847280368,
+              55.89054575831142
+            ],
+            "maxDiff": 0,
+            "pass": true
+          },
+          {
+            "id": "C09",
+            "roots": [
+              30.544297390792053,
+              56.08477519929511
+            ],
+            "expected": [
+              30.544297390792053,
+              56.08477519929511
+            ],
+            "maxDiff": 0,
+            "pass": true
+          },
+          {
+            "id": "C10",
+            "roots": [],
+            "expected": [],
+            "maxDiff": 0,
+            "pass": true
+          },
+          {
+            "id": "C11",
+            "roots": [
+              13.775051882495973,
+              71.45624588587555
+            ],
+            "expected": [
+              13.775051882495973,
+              71.45624588587555
+            ],
+            "maxDiff": 0,
+            "pass": true
+          },
+          {
+            "id": "C12",
+            "roots": [
+              14.829770275759074
+            ],
+            "expected": [
+              14.829770275759074
+            ],
+            "maxDiff": 0,
+            "pass": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "Q4",
+      "title": "挡墙间隙与 blocked 标志",
+      "pass": true,
+      "detail": {
+        "worstClearanceDiffM": 3.552713678800501e-15,
+        "rows": [
+          {
+            "id": "C01",
+            "ref": [
+              {
+                "blocked": false,
+                "clearanceM": null
+              },
+              {
+                "blocked": false,
+                "clearanceM": null
+              }
+            ],
+            "expected": [
+              {
+                "blocked": false,
+                "clearanceM": null
+              },
+              {
+                "blocked": false,
+                "clearanceM": null
+              }
+            ],
+            "clearanceDiffs": [],
+            "pass": true
+          },
+          {
+            "id": "C02",
+            "ref": [
+              {
+                "blocked": true,
+                "clearanceM": -1.6567229969084396
+              },
+              {
+                "blocked": false,
+                "clearanceM": 15.67776275226026
+              }
+            ],
+            "expected": [
+              {
+                "blocked": true,
+                "clearanceM": -1.6567229969084396
+              },
+              {
+                "blocked": false,
+                "clearanceM": 15.67776275226026
+              }
+            ],
+            "clearanceDiffs": [
+              0,
+              0
+            ],
+            "pass": true
+          },
+          {
+            "id": "C03",
+            "ref": [
+              {
+                "blocked": true,
+                "clearanceM": -18.65672299690844
+              },
+              {
+                "blocked": true,
+                "clearanceM": -1.3222372477397393
+              }
+            ],
+            "expected": [
+              {
+                "blocked": true,
+                "clearanceM": -18.65672299690844
+              },
+              {
+                "blocked": true,
+                "clearanceM": -1.3222372477397393
+              }
+            ],
+            "clearanceDiffs": [
+              0,
+              0
+            ],
+            "pass": true
+          },
+          {
+            "id": "C04",
+            "ref": [],
+            "expected": [],
+            "clearanceDiffs": [],
+            "pass": true
+          },
+          {
+            "id": "C05",
+            "ref": [
+              {
+                "blocked": false,
+                "clearanceM": null
+              },
+              {
+                "blocked": false,
+                "clearanceM": null
+              }
+            ],
+            "expected": [
+              {
+                "blocked": false,
+                "clearanceM": null
+              },
+              {
+                "blocked": false,
+                "clearanceM": null
+              }
+            ],
+            "clearanceDiffs": [],
+            "pass": true
+          },
+          {
+            "id": "C06",
+            "ref": [
+              {
+                "blocked": false,
+                "clearanceM": null
+              },
+              {
+                "blocked": false,
+                "clearanceM": null
+              }
+            ],
+            "expected": [
+              {
+                "blocked": false,
+                "clearanceM": null
+              },
+              {
+                "blocked": false,
+                "clearanceM": null
+              }
+            ],
+            "clearanceDiffs": [],
+            "pass": true
+          },
+          {
+            "id": "C07",
+            "ref": [
+              {
+                "blocked": true,
+                "clearanceM": -0.5936277947938127
+              },
+              {
+                "blocked": false,
+                "clearanceM": 9.425277281454878
+              }
+            ],
+            "expected": [
+              {
+                "blocked": true,
+                "clearanceM": -0.5936277947938127
+              },
+              {
+                "blocked": false,
+                "clearanceM": 9.425277281454875
+              }
+            ],
+            "clearanceDiffs": [
+              0,
+              3.552713678800501e-15
+            ],
+            "pass": true
+          },
+          {
+            "id": "C08",
+            "ref": [
+              {
+                "blocked": false,
+                "clearanceM": null
+              },
+              {
+                "blocked": false,
+                "clearanceM": null
+              }
+            ],
+            "expected": [
+              {
+                "blocked": false,
+                "clearanceM": null
+              },
+              {
+                "blocked": false,
+                "clearanceM": null
+              }
+            ],
+            "clearanceDiffs": [],
+            "pass": true
+          },
+          {
+            "id": "C09",
+            "ref": [
+              {
+                "blocked": true,
+                "clearanceM": -25.59362779479381
+              },
+              {
+                "blocked": true,
+                "clearanceM": -15.574722718545122
+              }
+            ],
+            "expected": [
+              {
+                "blocked": true,
+                "clearanceM": -25.59362779479381
+              },
+              {
+                "blocked": true,
+                "clearanceM": -15.574722718545125
+              }
+            ],
+            "clearanceDiffs": [
+              0,
+              3.552713678800501e-15
+            ],
+            "pass": true
+          },
+          {
+            "id": "C10",
+            "ref": [],
+            "expected": [],
+            "clearanceDiffs": [],
+            "pass": true
+          },
+          {
+            "id": "C11",
+            "ref": [
+              {
+                "blocked": false,
+                "clearanceM": null
+              },
+              {
+                "blocked": false,
+                "clearanceM": null
+              }
+            ],
+            "expected": [
+              {
+                "blocked": false,
+                "clearanceM": null
+              },
+              {
+                "blocked": false,
+                "clearanceM": null
+              }
+            ],
+            "clearanceDiffs": [],
+            "pass": true
+          },
+          {
+            "id": "C12",
+            "ref": [
+              {
+                "blocked": false,
+                "clearanceM": null
+              }
+            ],
+            "expected": [
+              {
+                "blocked": false,
+                "clearanceM": null
+              }
+            ],
+            "clearanceDiffs": [],
+            "pass": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "Q5",
+      "title": "拖曳/风工况全程指标",
+      "pass": true,
+      "detail": {
+        "worst": {
+          "range": 1.4210854715202004e-14,
+          "flightTime": 3.552713678800501e-15,
+          "apexY": 1.4210854715202004e-14,
+          "impactSpeed": 3.552713678800501e-15
+        },
+        "rows": [
+          {
+            "id": "C05",
+            "diff": {
+              "range": 0,
+              "flightTime": 0,
+              "apexY": 0,
+              "impactSpeed": 3.552713678800501e-15
+            },
+            "pass": true
+          },
+          {
+            "id": "C06",
+            "diff": {
+              "range": 0,
+              "flightTime": 0,
+              "apexY": 0,
+              "impactSpeed": 0
+            },
+            "pass": true
+          },
+          {
+            "id": "C07",
+            "diff": {
+              "range": 0,
+              "flightTime": 0,
+              "apexY": 0,
+              "impactSpeed": 3.552713678800501e-15
+            },
+            "pass": true
+          },
+          {
+            "id": "C08",
+            "diff": {
+              "range": 0,
+              "flightTime": 0,
+              "apexY": 0,
+              "impactSpeed": 0
+            },
+            "pass": true
+          },
+          {
+            "id": "C09",
+            "diff": {
+              "range": 0,
+              "flightTime": 0,
+              "apexY": 0,
+              "impactSpeed": 3.552713678800501e-15
+            },
+            "pass": true
+          },
+          {
+            "id": "C10",
+            "diff": {
+              "range": 0,
+              "flightTime": 0,
+              "apexY": 0,
+              "impactSpeed": 1.7763568394002505e-15
+            },
+            "pass": true
+          },
+          {
+            "id": "C11",
+            "diff": {
+              "range": 0,
+              "flightTime": 3.552713678800501e-15,
+              "apexY": 1.4210854715202004e-14,
+              "impactSpeed": 1.7763568394002505e-15
+            },
+            "pass": true
+          },
+          {
+            "id": "C12",
+            "diff": {
+              "range": 1.4210854715202004e-14,
+              "flightTime": 0,
+              "apexY": 0,
+              "impactSpeed": 0
+            },
+            "pass": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "Q6",
+      "title": "终端速度 sqrt(g/k)",
+      "pass": true,
+      "detail": {
+        "params": {
+          "v0": 10,
+          "thetaDeg": 0,
+          "h0": 1000,
+          "g": 9.81,
+          "k": 0.04,
+          "wind": 0
+        },
+        "impactSpeed": 15.660459763365655,
+        "terminalSpeed": 15.660459763365825,
+        "absDiff": 1.7053025658242404e-13,
+        "flightTime": 65.06924513142587
+      }
+    },
+    {
+      "id": "Q7",
+      "title": "重复调用确定性",
+      "pass": true,
+      "detail": {
+        "rows": [
+          {
+            "id": "C01",
+            "pass": true
+          },
+          {
+            "id": "C02",
+            "pass": true
+          },
+          {
+            "id": "C03",
+            "pass": true
+          },
+          {
+            "id": "C04",
+            "pass": true
+          },
+          {
+            "id": "C05",
+            "pass": true
+          },
+          {
+            "id": "C06",
+            "pass": true
+          },
+          {
+            "id": "C07",
+            "pass": true
+          },
+          {
+            "id": "C08",
+            "pass": true
+          },
+          {
+            "id": "C09",
+            "pass": true
+          },
+          {
+            "id": "C10",
+            "pass": true
+          },
+          {
+            "id": "C11",
+            "pass": true
+          },
+          {
+            "id": "C12",
+            "pass": true
+          }
+        ]
+      }
+    }
+  ],
+  "summary": {
+    "passed": 7,
+    "total": 7,
+    "ok": true
+  }
+}

@@ -1,0 +1,650 @@
+{
+  "tool": "04-rubric/check_ui.py",
+  "generatedAt": "2026-12-28T09:11:35.792235+00:00",
+  "environment": {
+    "python": "3.14.0",
+    "playwright": "1.62.0",
+    "browser": "chromium (headless)",
+    "viewportChecklist": [
+      "1920x1080",
+      "1280x720",
+      "1024x768"
+    ]
+  },
+  "testedFiles": {
+    "03-reference/index.html": "e9ed80086792805308e4955c89d55675952ca3dc43b508e991d6814f3b490d94",
+    "03-reference/styles.css": "2bd678cb8c240c1478407b615adbc0a3af3c295e700bf834b6900dbd303493a7",
+    "03-reference/src/app.js": "edac2edf75bbec1a1adf6249dec85dbb76eba41f91e3c6240c6eb457742a32bd",
+    "03-reference/src/physics.js": "93c19c9d12a800ab92005b1312e1099f27391d951323a3cae880344dc0730950",
+    "03-reference/src/render.js": "7e72f84304ffecdf7219c4c967e88f38a8738c3d4d76f2150414f04f8fdef9f5",
+    "02-inputs/cases.json": "d840efeae9c5b80531c401c0a33b5adab6fca201f134e7ae75dcc84fc12b725d",
+    "02-inputs/tokens.json": "6a6ccc01e8c9b023d0e99c7c47effd39836ea53b4f3c451861df3a662800373f",
+    "04-rubric/golden.json": "5194a5f110554cdc73405f474369fe2af42302e4cefc27679467b91df7a1eb51"
+  },
+  "checks": [
+    {
+      "id": "V1",
+      "title": "版式骨架与参考图一致（1920×1080 / 1280×720）",
+      "pass": true,
+      "detail": {
+        "1920": {
+          "sw": 1920,
+          "cw": 1920,
+          "sh": 1080,
+          "ch": 1080,
+          "topbar": {
+            "x": 0,
+            "y": 0,
+            "w": 1920,
+            "h": 68,
+            "scrollH": 67,
+            "clientH": 67
+          },
+          "left": {
+            "x": 20,
+            "y": 84,
+            "w": 320,
+            "h": 903.9375,
+            "scrollH": 902,
+            "clientH": 902
+          },
+          "center": {
+            "x": 356,
+            "y": 84,
+            "w": 1208,
+            "h": 903.9375,
+            "scrollH": 902,
+            "clientH": 902
+          },
+          "right": {
+            "x": 1580,
+            "y": 84,
+            "w": 320,
+            "h": 903.9375,
+            "scrollH": 902,
+            "clientH": 902
+          },
+          "timeline": {
+            "x": 20,
+            "y": 999.9375,
+            "w": 1880,
+            "h": 64.0625,
+            "scrollH": 62,
+            "clientH": 62
+          },
+          "canvas": {
+            "x": 365,
+            "y": 147.515625,
+            "w": 1190,
+            "h": 805.203125,
+            "scrollH": 805,
+            "clientH": 805
+          }
+        },
+        "1280": {
+          "sw": 1280,
+          "cw": 1280,
+          "sh": 720,
+          "ch": 720,
+          "topbar": {
+            "x": 0,
+            "y": 0,
+            "w": 1280,
+            "h": 58,
+            "scrollH": 57,
+            "clientH": 57
+          },
+          "left": {
+            "x": 16,
+            "y": 68,
+            "w": 290,
+            "h": 571.9375,
+            "scrollH": 570,
+            "clientH": 570
+          },
+          "center": {
+            "x": 318,
+            "y": 68,
+            "w": 644,
+            "h": 571.9375,
+            "scrollH": 570,
+            "clientH": 570
+          },
+          "right": {
+            "x": 974,
+            "y": 68,
+            "w": 290,
+            "h": 571.9375,
+            "scrollH": 570,
+            "clientH": 570
+          },
+          "timeline": {
+            "x": 16,
+            "y": 647.9375,
+            "w": 1248,
+            "h": 62.0625,
+            "scrollH": 60,
+            "clientH": 60
+          },
+          "canvas": {
+            "x": 327,
+            "y": 125.515625,
+            "w": 626,
+            "h": 483.203125,
+            "scrollH": 483,
+            "clientH": 483
+          }
+        }
+      }
+    },
+    {
+      "id": "V5",
+      "title": "无横向/纵向溢出（1920×1080 / 1280×720 / 1024×768）",
+      "pass": true,
+      "detail": {
+        "1920": {
+          "sw": 1920,
+          "cw": 1920,
+          "sh": 1080,
+          "ch": 1080,
+          "topbar": {
+            "x": 0,
+            "y": 0,
+            "w": 1920,
+            "h": 68,
+            "scrollH": 67,
+            "clientH": 67
+          },
+          "left": {
+            "x": 20,
+            "y": 84,
+            "w": 320,
+            "h": 903.9375,
+            "scrollH": 902,
+            "clientH": 902
+          },
+          "center": {
+            "x": 356,
+            "y": 84,
+            "w": 1208,
+            "h": 903.9375,
+            "scrollH": 902,
+            "clientH": 902
+          },
+          "right": {
+            "x": 1580,
+            "y": 84,
+            "w": 320,
+            "h": 903.9375,
+            "scrollH": 902,
+            "clientH": 902
+          },
+          "timeline": {
+            "x": 20,
+            "y": 999.9375,
+            "w": 1880,
+            "h": 64.0625,
+            "scrollH": 62,
+            "clientH": 62
+          },
+          "canvas": {
+            "x": 365,
+            "y": 147.515625,
+            "w": 1190,
+            "h": 805.203125,
+            "scrollH": 805,
+            "clientH": 805
+          }
+        },
+        "1280": {
+          "sw": 1280,
+          "cw": 1280,
+          "sh": 720,
+          "ch": 720,
+          "topbar": {
+            "x": 0,
+            "y": 0,
+            "w": 1280,
+            "h": 58,
+            "scrollH": 57,
+            "clientH": 57
+          },
+          "left": {
+            "x": 16,
+            "y": 68,
+            "w": 290,
+            "h": 571.9375,
+            "scrollH": 570,
+            "clientH": 570
+          },
+          "center": {
+            "x": 318,
+            "y": 68,
+            "w": 644,
+            "h": 571.9375,
+            "scrollH": 570,
+            "clientH": 570
+          },
+          "right": {
+            "x": 974,
+            "y": 68,
+            "w": 290,
+            "h": 571.9375,
+            "scrollH": 570,
+            "clientH": 570
+          },
+          "timeline": {
+            "x": 16,
+            "y": 647.9375,
+            "w": 1248,
+            "h": 62.0625,
+            "scrollH": 60,
+            "clientH": 60
+          },
+          "canvas": {
+            "x": 327,
+            "y": 125.515625,
+            "w": 626,
+            "h": 483.203125,
+            "scrollH": 483,
+            "clientH": 483
+          }
+        },
+        "1024": {
+          "sw": 1024,
+          "cw": 1024,
+          "sh": 768,
+          "ch": 768,
+          "topbar": {
+            "x": 0,
+            "y": 0,
+            "w": 1024,
+            "h": 58,
+            "scrollH": 57,
+            "clientH": 57
+          },
+          "left": {
+            "x": 14,
+            "y": 68,
+            "w": 270,
+            "h": 619.9375,
+            "scrollH": 618,
+            "clientH": 618
+          },
+          "center": {
+            "x": 294,
+            "y": 68,
+            "w": 436,
+            "h": 619.9375,
+            "scrollH": 618,
+            "clientH": 618
+          },
+          "right": {
+            "x": 740,
+            "y": 68,
+            "w": 270,
+            "h": 619.9375,
+            "scrollH": 618,
+            "clientH": 618
+          },
+          "timeline": {
+            "x": 14,
+            "y": 695.9375,
+            "w": 996,
+            "h": 62.0625,
+            "scrollH": 60,
+            "clientH": 60
+          },
+          "canvas": {
+            "x": 303,
+            "y": 125.515625,
+            "w": 418,
+            "h": 531.203125,
+            "scrollH": 531,
+            "clientH": 531
+          }
+        }
+      }
+    },
+    {
+      "id": "V3",
+      "title": "设计 token、状态编码与对比度",
+      "pass": true,
+      "detail": {
+        "tokenMatch": true,
+        "contrast": {
+          "text": 15.222944221788314,
+          "muted": 7.0354076885217625,
+          "faint": 4.773741975470616,
+          "accent": 10.277492880068205,
+          "low": 9.064354998205003,
+          "high": 9.884704909383828,
+          "blocked": 6.281331294236601,
+          "target": 6.596808538652142,
+          "wall": 8.016475472308743
+        },
+        "status": {
+          "vars": {
+            "bg": "#071019",
+            "panel": "#0E1B27",
+            "line": "#1C2E3F",
+            "text": "#E6F1FB",
+            "muted": "#92A7BC",
+            "faint": "#74889D",
+            "accent": "#3EE0A1",
+            "low": "#4CC9F0",
+            "high": "#FFB454",
+            "blocked": "#FF6B6B",
+            "target": "#C084FC",
+            "wall": "#9FB2C6"
+          },
+          "statusColor": "rgb(76, 201, 240)",
+          "statusText": "单解",
+          "statusAttr": "single",
+          "statusLive": "polite",
+          "bodyBg": "rgb(7, 16, 25)",
+          "external": [],
+          "remoteStyle": []
+        }
+      }
+    },
+    {
+      "id": "F2",
+      "title": "参数控制、范围/步长与键盘可操作",
+      "pass": true,
+      "detail": {
+        "rangeAttributesOk": true,
+        "accessibleNamesOk": true,
+        "v0Keyboard": [
+          30,
+          31
+        ],
+        "thetaKeyboard": [
+          40,
+          40.1
+        ],
+        "rangeBeforeAfter": [
+          52.83953800404611,
+          44.76466947492856
+        ],
+        "wind": [
+          4,
+          -3
+        ],
+        "h0": 3,
+        "g": 1.62,
+        "unlabeled": []
+      }
+    },
+    {
+      "id": "F3",
+      "title": "12 工况数据加载与 golden 一致",
+      "pass": true,
+      "detail": {
+        "options": [
+          "C01",
+          "C02",
+          "C03",
+          "C04",
+          "C05",
+          "C06",
+          "C07",
+          "C08",
+          "C09",
+          "C10",
+          "C11",
+          "C12"
+        ],
+        "rows": [
+          {
+            "id": "C01",
+            "pass": true,
+            "status": "dual"
+          },
+          {
+            "id": "C02",
+            "pass": true,
+            "status": "single"
+          },
+          {
+            "id": "C03",
+            "pass": true,
+            "status": "blocked"
+          },
+          {
+            "id": "C04",
+            "pass": true,
+            "status": "none"
+          },
+          {
+            "id": "C05",
+            "pass": true,
+            "status": "dual"
+          },
+          {
+            "id": "C06",
+            "pass": true,
+            "status": "dual"
+          },
+          {
+            "id": "C07",
+            "pass": true,
+            "status": "single"
+          },
+          {
+            "id": "C08",
+            "pass": true,
+            "status": "dual"
+          },
+          {
+            "id": "C09",
+            "pass": true,
+            "status": "blocked"
+          },
+          {
+            "id": "C10",
+            "pass": true,
+            "status": "none"
+          },
+          {
+            "id": "C11",
+            "pass": true,
+            "status": "dual"
+          },
+          {
+            "id": "C12",
+            "pass": true,
+            "status": "single"
+          }
+        ]
+      }
+    },
+    {
+      "id": "F4",
+      "title": "反解、状态、解根列表与根选择",
+      "pass": true,
+      "detail": {
+        "C07": {
+          "status": "single",
+          "rootCount": 2,
+          "angles": [
+            "30.544297",
+            "56.084775"
+          ],
+          "blocked": [
+            "true",
+            "false"
+          ],
+          "texts": [
+            "低伸\n30.544°\n被挡 · 间隙 -0.594 m",
+            "高抛\n56.085°\n越墙 · 剩余 9.425 m"
+          ]
+        },
+        "clickedTheta": 56.08477519929511,
+        "C04NoRoots": 0
+      }
+    },
+    {
+      "id": "F5",
+      "title": "靶点/挡墙数字输入、拖拽、开关与钳制",
+      "pass": true,
+      "detail": {
+        "targetAfterNumeric": 46,
+        "wallOff": {
+          "wall": null,
+          "status": "dual"
+        },
+        "targetDrag": [
+          {
+            "x": 45,
+            "y": 3
+          },
+          {
+            "x": 46.8,
+            "y": 3.9
+          }
+        ],
+        "wallDrag": [
+          {
+            "x": 30,
+            "h": 10
+          },
+          {
+            "x": 30,
+            "h": 11.3
+          }
+        ],
+        "clampedTargetX": 5
+      }
+    },
+    {
+      "id": "F6",
+      "title": "时间轴、逐帧、播放/暂停与遥测一致性",
+      "pass": true,
+      "detail": {
+        "stepForward": 0.504166667,
+        "stepBack": 0.5,
+        "playingMid": true,
+        "pausedAt": 0.977800000011921,
+        "playingAfter": false,
+        "tStill": 0.977800000011921,
+        "tScrub": 1,
+        "telemetryAt1": {
+          "t": 1.0,
+          "x": 19.412,
+          "y": 12.82,
+          "vx": 16.912,
+          "vy": 4.798
+        },
+        "expectedAt1": {
+          "x": 19.41213609795228,
+          "y": 12.819788413328853,
+          "vx": 16.911713618011756,
+          "vy": 4.798305842292919
+        },
+        "deterministicTelemetry": true
+      }
+    },
+    {
+      "id": "F7",
+      "title": "轨迹 CSV 与解集 CSV 导出一致性",
+      "pass": true,
+      "detail": {
+        "trajectoryName": "dragline-C07-trajectory.csv",
+        "rootsName": "dragline-C07-roots.csv",
+        "trajectoryHeader": [
+          "t_s",
+          "x_m",
+          "y_m",
+          "vx_mps",
+          "vy_mps"
+        ],
+        "trajectoryRows": 787,
+        "apiSamples": 787,
+        "firstOk": true,
+        "lastOk": true,
+        "rootsHeader": [
+          "angle_deg",
+          "arc",
+          "blocked",
+          "clearance_m",
+          "t_at_target_s",
+          "miss_m"
+        ],
+        "rootsRows": 2
+      }
+    },
+    {
+      "id": "F8",
+      "title": "BallisticsCore 接口、浏览器/Node 对拍与确定性",
+      "pass": true,
+      "detail": {
+        "api": {
+          "version": "1.0.0",
+          "dt": 0.004166666666666667,
+          "simulate": "function",
+          "solveCase": "function"
+        },
+        "parityOk": true,
+        "deterministic": true,
+        "invalidRejected": {
+          "theta": true,
+          "target": true
+        }
+      }
+    },
+    {
+      "id": "F1",
+      "title": "离线启动、无控制台错误、仅本地请求",
+      "pass": true,
+      "detail": {
+        "consoleErrors": [],
+        "pageErrors": [],
+        "requestFailed": [],
+        "badResponses": [],
+        "requests": [
+          "http://127.0.0.1:54236/03-reference/?case=C07&t=0.9",
+          "http://127.0.0.1:54236/03-reference/styles.css",
+          "http://127.0.0.1:54236/03-reference/src/app.js",
+          "http://127.0.0.1:54236/03-reference/src/physics.js",
+          "http://127.0.0.1:54236/03-reference/src/render.js",
+          "http://127.0.0.1:54236/02-inputs/cases.json",
+          "http://127.0.0.1:54236/02-inputs/tokens.json"
+        ],
+        "localOnly": true,
+        "apiPresent": true
+      }
+    }
+  ],
+  "automatedIds": [
+    "F1",
+    "F2",
+    "F3",
+    "F4",
+    "F5",
+    "F6",
+    "F7",
+    "F8",
+    "V1",
+    "V3",
+    "V5"
+  ],
+  "manualRemaining": [
+    "V2",
+    "V4"
+  ],
+  "summary": {
+    "passed": 11,
+    "total": 11,
+    "ok": true
+  },
+  "screenshots": [
+    "ui-1024x768-C07.png",
+    "ui-1280x720-C07.png",
+    "ui-1920x1080-C03-blocked.png",
+    "ui-1920x1080-C04-none.png",
+    "ui-1920x1080-C07-playing.png",
+    "ui-1920x1080-C07.png",
+    "ui-1920x1080-C11-lunar.png"
+  ]
+}

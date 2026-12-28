@@ -1,0 +1,30 @@
+{
+  "tool": "04-rubric/check_package.mjs",
+  "generatedAt": "2026-12-28T09:12:05.414Z",
+  "node": "v24.14.0",
+  "requiredFiles": 43,
+  "counts": {
+    "cases": 12,
+    "golden": 12,
+    "rubric": {
+      "visual": 5,
+      "functional": 8,
+      "quantitative": 7,
+      "blockers": 3
+    },
+    "statuses": {
+      "dual": 5,
+      "single": 3,
+      "blocked": 2,
+      "none": 2
+    }
+  },
+  "packageFingerprint": "a53e031326ecfa85aee7e303cc50f145a9d2ca7962453123602811df7d3a90c8",
+  "checks": [
+    "all package-structure checks passed"
+  ],
+  "summary": {
+    "ok": true,
+    "failures": 0
+  }
+}

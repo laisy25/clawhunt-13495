@@ -1,0 +1,179 @@
+{
+  "version": "1.0.0",
+  "name": "DragLine 双解弹道校准台",
+  "passRule": "All 20 items (visual 5, functional 8, quantitative 7) must be yes and no blocker (B1-B3) may be triggered.",
+  "sourceNote": "The customer source clause requiring a de-identified real commission or human practitioners is not claimed to be met. The package is an original synthetic commission with AI-assisted production and no human sign-off; see SOURCES.md. The buyer decides whether this path is acceptable.",
+  "dimensions": {
+    "visual": [
+      {
+        "id": "V1",
+        "title": "版式骨架与参考图一致",
+        "condition": "At 1920x1080 and 1280x720 the top bar, left parameter panel, center canvas, right solution/telemetry panel and bottom timeline are all inside the viewport; the page has no horizontal or vertical scroll; the canvas is at least 1100x700 CSS px at 1920x1080 and 600x300 at 1280x720; the left and right panels need no internal scroll at 1280x720; the top bar is at most 80 px high; the timeline sits below the main area.",
+        "check": "04-rubric/check_ui.py V1; screenshots ui-1920x1080-C07.png and ui-1280x720-C07.png",
+        "automated": true
+      },
+      {
+        "id": "V2",
+        "title": "画布场景元素完整、可读",
+        "condition": "At C07 (tailwind + wall), C11 (lunar high arc), C03 (both roots blocked) and C04 (no solution), the canvas shows metre axes with a 5 m grid, ground, launch point, target ring, wall (C07/C03), the current trajectory, solution trajectories and a legend; target, wall and launch labels have readable backgrounds and are not clipped; the legend lists current/low/high/blocked with matching colours.",
+        "check": "04-rubric/evidence/visual-review.md plus screenshots ui-1920x1080-C07.png, ui-1920x1080-C11-lunar.png, ui-1920x1080-C03-blocked.png and ui-1920x1080-C04-none.png",
+        "automated": false
+      },
+      {
+        "id": "V3",
+        "title": "design token、状态编码与对比度",
+        "condition": "The twelve semantic colour variables equal tokens.json; the status badge uses Chinese text, data-status and aria-live=\"polite\" and does not rely on colour alone; text/muted/faint/accent/low/high/blocked/target/wall on the panel background each have contrast >= 4.5:1; no remote fonts, scripts, images or remote CSS imports are present.",
+        "check": "04-rubric/check_ui.py V3",
+        "automated": true
+      },
+      {
+        "id": "V4",
+        "title": "轨迹层级、标注与回放动效",
+        "condition": "The current trajectory is a bright solid line; solution trajectories are dashed; low is cyan, high is amber, blocked is red; the current projectile has a visible trail; the legend matches the canvas; playback moves the projectile smoothly and pause/scrub/step do not jump or flicker.",
+        "check": "04-rubric/evidence/visual-review.md plus ui-1920x1080-C07-playing.png; timeline behaviour is also checked by F6",
+        "automated": false
+      },
+      {
+        "id": "V5",
+        "title": "响应与无溢出（1920/1280/1024）",
+        "condition": "At 1920x1080, 1280x720 and 1024x768 scrollWidth equals clientWidth and scrollHeight equals clientHeight; at 1280x720 all five regions are fully visible without internal panel scroll; at 1024x768 controls remain reachable by panel scrolling with no horizontal scroll; no key title, value or label is clipped.",
+        "check": "04-rubric/check_ui.py V5; screenshots for the three viewports",
+        "automated": true
+      }
+    ],
+    "functional": [
+      {
+        "id": "F1",
+        "title": "离线启动与零外部依赖",
+        "condition": "Starting from the repository root with python -m http.server, /03-reference/ shows no page error, no console error and no failed or 4xx request; every request is local (or a blob:/data: object); cases.json and tokens.json are fetched; window.BallisticsCore exists.",
+        "check": "04-rubric/check_ui.py F1; node --test 03-reference/tests/physics.test.mjs",
+        "automated": true
+      },
+      {
+        "id": "F2",
+        "title": "参数控制",
+        "condition": "The five range inputs use min/max/step 10-40/0.5, 0-85/0.05, 0-0.05/0.001, -10-10/0.5 and 0-5/0.1; g offers 9.81 and 1.62; every input/select has a label or aria-label and every button has text; keyboard arrows change v0 and theta; changing k/wind/h0/g updates the physics state and readouts.",
+        "check": "04-rubric/check_ui.py F2",
+        "automated": true
+      },
+      {
+        "id": "F3",
+        "title": "12 工况数据加载",
+        "condition": "The case selector has twelve options C01-C12, values and order loaded from 02-inputs/cases.json; selecting each case yields matching v0/theta/h0/g/k/wind/target/wall, title and note; status and root count/angles match golden.json; cases.json is actually fetched rather than hardcoded.",
+        "check": "04-rubric/check_ui.py F3",
+        "automated": true
+      },
+      {
+        "id": "F4",
+        "title": "反解、状态与解根列表",
+        "condition": "The solve button works; C07 shows single, two roots (low 30.544 blocked and high 56.085 clear) and the root text includes blocked/clear wording; clicking the high root sets the current angle to 56.084775 degrees; C04 shows none with an empty state; C03 shows all-blocked with both roots marked blocked.",
+        "check": "04-rubric/check_ui.py F4; Q2/Q3/Q4",
+        "automated": true
+      },
+      {
+        "id": "F5",
+        "title": "靶点与挡墙交互",
+        "condition": "Target x/y and wall x/h can be edited numerically; the wall can be enabled/disabled (inputs disabled when off and restored when on); dragging the target centre and wall top moves them at 0.1 m granularity and syncs the inputs; UI status/roots match BallisticsCore.solveCase after editing; invalid values such as target x=0 are clamped (minimum 5) without NaN.",
+        "check": "04-rubric/check_ui.py F5 with DragLineDebug.getHandles() pointer drags",
+        "automated": true
+      },
+      {
+        "id": "F6",
+        "title": "时间轴与遥测",
+        "condition": "Play advances time and pause stops it; the timeline can be scrubbed; +/-1/240 s steps have error below 1e-6 s; speeds 0.25/0.5/1/2 are available; at t=1.0 s telemetry x/y/vx/vy differ from simulated interpolation by less than 0.0011 (3-decimal display); repeated positioning at the same time is identical.",
+        "check": "04-rubric/check_ui.py F6",
+        "automated": true
+      },
+      {
+        "id": "F7",
+        "title": "CSV 导出",
+        "condition": "Trajectory CSV is dragline-C07-trajectory.csv with header t_s,x_m,y_m,vx_mps,vy_mps, row count equal to simulate samples and first/last rows within 5.1e-7; roots CSV is dragline-C07-roots.csv with header angle_deg,arc,blocked,clearance_m,t_at_target_s,miss_m and rows matching solveCase.",
+        "check": "04-rubric/check_ui.py F7",
+        "automated": true
+      },
+      {
+        "id": "F8",
+        "title": "BallisticsCore 接口与确定性",
+        "condition": "src/physics.js imports as an ES module in Node; window.BallisticsCore exposes version 1.0.0, dt 1/240, simulate and solveCase; browser results for all 12 cases match golden (status and roots within 0.01 degrees) and drag/wind metrics at theta=35 within 1e-3; repeated and interleaved calls are bit-identical; invalid theta=90 and target.x=0 throw.",
+        "check": "04-rubric/check_ui.py F8; 04-rubric/check_quant.mjs Q2/Q5/Q7; node --test",
+        "automated": true
+      }
+    ],
+    "quantitative": [
+      {
+        "id": "Q1",
+        "title": "真空解析解",
+        "condition": "For theta=10/25/45/60/80 degrees, v0=25 m/s, h0=1.2 m, k=0, g=9.81, simulate range/flightTime/apexY/impactSpeed differ from the analytic solution by at most 1e-6 (m or s) and impactAngle by at most 1e-4 degrees.",
+        "check": "node 04-rubric/check_quant.mjs Q1",
+        "automated": true
+      },
+      {
+        "id": "Q2",
+        "title": "12 工况状态",
+        "condition": "solveCase status equals golden.cases[id].status for all 12 cases (5 dual, 3 single, 2 blocked, 2 none).",
+        "check": "check_quant.mjs Q2",
+        "automated": true
+      },
+      {
+        "id": "Q3",
+        "title": "命中根角",
+        "condition": "Root count and each root angle match golden within 0.01 degrees; every root has |missM| below 1e-6 m.",
+        "check": "check_quant.mjs Q3; reference unit test for zero miss",
+        "automated": true
+      },
+      {
+        "id": "Q4",
+        "title": "挡墙间隙与 blocked 标志",
+        "condition": "Each root's blocked flag equals golden; where a wall applies, |clearance - golden| is at most 0.005 m; without a wall clearance is null.",
+        "check": "check_quant.mjs Q4",
+        "automated": true
+      },
+      {
+        "id": "Q5",
+        "title": "拖曳/风工况全程指标",
+        "condition": "For the eight cases with k>0 (C05-C12) at theta=35 degrees, simulate range/flightTime/apexY/impactSpeed differ from golden by at most 1e-3 (m or s).",
+        "check": "check_quant.mjs Q5",
+        "automated": true
+      },
+      {
+        "id": "Q6",
+        "title": "终端速度",
+        "condition": "For v0=10 m/s, theta=0, h0=1000 m, g=9.81, k=0.04, the impact speed differs from sqrt(g/k) by at most 1e-3 m/s.",
+        "check": "check_quant.mjs Q6",
+        "automated": true
+      },
+      {
+        "id": "Q7",
+        "title": "重复调用确定性",
+        "condition": "Repeated calls and calls interleaved with other cases produce identical JSON for solveCase and simulate.",
+        "check": "check_quant.mjs Q7; browser F8; node --test",
+        "automated": true
+      }
+    ]
+  },
+  "blockers": [
+    {
+      "id": "B1",
+      "title": "无法启动",
+      "condition": "From a clean checkout, following the README, the site is blank, key resources fail, a page error blocks use, or an undeclared build/install step is required."
+    },
+    {
+      "id": "B2",
+      "title": "不能离线",
+      "condition": "The page makes external network requests, depends on a CDN/remote fonts, or requires an undeclared runtime service."
+    },
+    {
+      "id": "B3",
+      "title": "关键结果或声明不实",
+      "condition": "Any of Q1-Q4 fails, or the physics/source/licence claims are false or incomplete (for example undisclosed AI production, invented human sign-off, invented real commission, invented authorisation or hidden third-party material)."
+    }
+  ],
+  "referenceEvidence": {
+    "nodeTests": "03-reference/evidence/test-node.txt",
+    "quant": "04-rubric/evidence/check-quant.json",
+    "ui": "04-rubric/evidence/check-ui.json",
+    "visualReview": "04-rubric/evidence/visual-review.md",
+    "package": "04-rubric/evidence/check-package.json",
+    "oracleSelfCheck": "04-rubric/evidence/oracle-selfcheck.json"
+  }
+}

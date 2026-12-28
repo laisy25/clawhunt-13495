@@ -1,0 +1,27 @@
+# DragLine reference unit tests
+# generatedAt: 2026-12-28T09:11:11.300957+00:00
+# node: v24.14.0
+# platform: Windows-11-10.0.26300-SP0
+# command: node --test 03-reference/tests/physics.test.mjs
+# sha256 03-reference/src/physics.js: 93c19c9d12a800ab92005b1312e1099f27391d951323a3cae880344dc0730950
+# sha256 03-reference/tests/physics.test.mjs: 9ba98b67bbf6163695901d554d64546ae06453cd46c82db5d725fa9d48baea65
+# sha256 02-inputs/cases.json: d840efeae9c5b80531c401c0a33b5adab6fca201f134e7ae75dcc84fc12b725d
+# sha256 04-rubric/golden.json: 5194a5f110554cdc73405f474369fe2af42302e4cefc27679467b91df7a1eb51
+
+✔ API: version, fixed step and result shape (92.5596ms)
+✔ vacuum limit matches the closed-form analytic solution (4.6528ms)
+✔ golden classification, roots and walls across all 12 cases (1288.603ms)
+✔ every reported root passes through the target (zero miss) (1230.0936ms)
+✔ drag/wind cases match the independent golden at theta = 35 degrees (4.573ms)
+✔ terminal velocity for a long vertical drop is sqrt(g/k) (7.8761ms)
+✔ integration is deterministic and has no hidden state (201.5907ms)
+✔ samples are chronological and end at the impact event (5.0223ms)
+✔ invalid API input is rejected instead of silently producing a bad shot (0.857ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 9
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2992.5781

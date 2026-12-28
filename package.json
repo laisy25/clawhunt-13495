@@ -1,0 +1,18 @@
+{
+  "name": "dragline-projectile-task",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "DragLine: a Visual Coding projectile-motion task package with quadratic drag, wind, inverse aiming and wall constraints.",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test 03-reference/tests/physics.test.mjs",
+    "check:quant": "node 04-rubric/check_quant.mjs",
+    "check:package": "node 04-rubric/check_package.mjs",
+    "check:ui": "python 04-rubric/check_ui.py",
+    "serve": "python -m http.server 4173"
+  }
+}

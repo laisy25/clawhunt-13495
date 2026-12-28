@@ -1,0 +1,351 @@
+{
+  "version": "1.0.0",
+  "generatedBy": "04-rubric/oracle.py (independent Python implementation; does not import the reference)",
+  "spec": {
+    "integrator": "RK4",
+    "dt": 0.004166666666666667,
+    "angleRangeDeg": [
+      0.0,
+      85.0
+    ],
+    "solverGridDeg": 0.25,
+    "eventBisectionIterations": 70,
+    "rootBisectionIterations": 80,
+    "targetHit": "first crossing of x = target.x",
+    "wallRule": "applies only when 0 < wall.x < target.x; clears when y(wall.x) > wall.h"
+  },
+  "cases": {
+    "C01": {
+      "status": "dual",
+      "roots": [
+        {
+          "angleDeg": 28.89605167965965,
+          "arc": "low",
+          "blocked": false,
+          "clearanceM": null
+        },
+        {
+          "angleDeg": 63.39455836297881,
+          "arc": "high",
+          "blocked": false,
+          "clearanceM": null
+        }
+      ],
+      "theta35": {
+        "range": 59.86828623763436,
+        "flightTime": 2.9234273004640965,
+        "apexY": 10.480056330822089,
+        "impactSpeed": 24.999999999999996
+      }
+    },
+    "C02": {
+      "status": "single",
+      "roots": [
+        {
+          "angleDeg": 28.89605167965965,
+          "arc": "low",
+          "blocked": true,
+          "clearanceM": -1.6567229969084396
+        },
+        {
+          "angleDeg": 63.39455836297881,
+          "arc": "high",
+          "blocked": false,
+          "clearanceM": 15.67776275226026
+        }
+      ],
+      "theta35": {
+        "range": 59.86828623763436,
+        "flightTime": 2.9234273004640965,
+        "apexY": 10.480056330822089,
+        "impactSpeed": 24.999999999999996
+      }
+    },
+    "C03": {
+      "status": "blocked",
+      "roots": [
+        {
+          "angleDeg": 28.89605167965965,
+          "arc": "low",
+          "blocked": true,
+          "clearanceM": -18.65672299690844
+        },
+        {
+          "angleDeg": 63.39455836297881,
+          "arc": "high",
+          "blocked": true,
+          "clearanceM": -1.3222372477397393
+        }
+      ],
+      "theta35": {
+        "range": 59.86828623763436,
+        "flightTime": 2.9234273004640965,
+        "apexY": 10.480056330822089,
+        "impactSpeed": 24.999999999999996
+      }
+    },
+    "C04": {
+      "status": "none",
+      "roots": [],
+      "theta35": {
+        "range": 38.315703192085955,
+        "flightTime": 2.338741840371255,
+        "apexY": 6.707236051726139,
+        "impactSpeed": 20.0
+      }
+    },
+    "C05": {
+      "status": "dual",
+      "roots": [
+        {
+          "angleDeg": 30.544297390792053,
+          "arc": "low",
+          "blocked": false,
+          "clearanceM": null
+        },
+        {
+          "angleDeg": 56.08477519929511,
+          "arc": "high",
+          "blocked": false,
+          "clearanceM": null
+        }
+      ],
+      "theta35": {
+        "range": 50.25934465818143,
+        "flightTime": 2.981677815989251,
+        "apexY": 11.678432984797565,
+        "impactSpeed": 17.888788741148883
+      }
+    },
+    "C06": {
+      "status": "dual",
+      "roots": [
+        {
+          "angleDeg": 21.176838335322827,
+          "arc": "low",
+          "blocked": false,
+          "clearanceM": null
+        },
+        {
+          "angleDeg": 54.56821913185422,
+          "arc": "high",
+          "blocked": false,
+          "clearanceM": null
+        }
+      ],
+      "theta35": {
+        "range": 49.38582396018008,
+        "flightTime": 3.344749406079614,
+        "apexY": 14.833078092279093,
+        "impactSpeed": 16.320366051158235
+      }
+    },
+    "C07": {
+      "status": "single",
+      "roots": [
+        {
+          "angleDeg": 30.544297390792053,
+          "arc": "low",
+          "blocked": true,
+          "clearanceM": -0.5936277947938127
+        },
+        {
+          "angleDeg": 56.08477519929511,
+          "arc": "high",
+          "blocked": false,
+          "clearanceM": 9.425277281454875
+        }
+      ],
+      "theta35": {
+        "range": 50.25934465818143,
+        "flightTime": 2.981677815989251,
+        "apexY": 11.678432984797565,
+        "impactSpeed": 17.888788741148883
+      }
+    },
+    "C08": {
+      "status": "dual",
+      "roots": [
+        {
+          "angleDeg": 22.137161847280368,
+          "arc": "low",
+          "blocked": false,
+          "clearanceM": null
+        },
+        {
+          "angleDeg": 55.89054575831142,
+          "arc": "high",
+          "blocked": false,
+          "clearanceM": null
+        }
+      ],
+      "theta35": {
+        "range": 47.04124513594207,
+        "flightTime": 3.0891908693096783,
+        "apexY": 14.14980119896005,
+        "impactSpeed": 18.48134124818018
+      }
+    },
+    "C09": {
+      "status": "blocked",
+      "roots": [
+        {
+          "angleDeg": 30.544297390792053,
+          "arc": "low",
+          "blocked": true,
+          "clearanceM": -25.59362779479381
+        },
+        {
+          "angleDeg": 56.08477519929511,
+          "arc": "high",
+          "blocked": true,
+          "clearanceM": -15.574722718545125
+        }
+      ],
+      "theta35": {
+        "range": 50.25934465818143,
+        "flightTime": 2.981677815989251,
+        "apexY": 11.678432984797565,
+        "impactSpeed": 17.888788741148883
+      }
+    },
+    "C10": {
+      "status": "none",
+      "roots": [],
+      "theta35": {
+        "range": 27.395005403456974,
+        "flightTime": 2.7416046692687916,
+        "apexY": 10.078119290598112,
+        "impactSpeed": 12.164152722696196
+      }
+    },
+    "C11": {
+      "status": "dual",
+      "roots": [
+        {
+          "angleDeg": 13.775051882495973,
+          "arc": "low",
+          "blocked": false,
+          "clearanceM": null
+        },
+        {
+          "angleDeg": 71.45624588587555,
+          "arc": "high",
+          "blocked": false,
+          "clearanceM": null
+        }
+      ],
+      "theta35": {
+        "range": 131.0401348284948,
+        "flightTime": 13.05081677755632,
+        "apexY": 35.72503776049378,
+        "impactSpeed": 9.962144438690773
+      }
+    },
+    "C12": {
+      "status": "single",
+      "roots": [
+        {
+          "angleDeg": 14.829770275759074,
+          "arc": "single",
+          "blocked": false,
+          "clearanceM": null
+        }
+      ],
+      "theta35": {
+        "range": 101.07265080910808,
+        "flightTime": 12.736381856895328,
+        "apexY": 34.21181371927087,
+        "impactSpeed": 8.789692763592111
+      }
+    }
+  },
+  "vacuumChecks": [
+    {
+      "v0": 25.0,
+      "thetaDeg": 10.0,
+      "h0": 1.2,
+      "g": 9.81,
+      "k": 0.0,
+      "wind": 0.0,
+      "expected": {
+        "flightTime": 1.1062149915235697,
+        "range": 27.235227503768638,
+        "apexY": 2.160553313170419,
+        "impactSpeed": 25.46652705022811,
+        "impactAngleDeg": -14.81267888711422
+      }
+    },
+    {
+      "v0": 25.0,
+      "thetaDeg": 25.0,
+      "h0": 1.2,
+      "g": 9.81,
+      "k": 0.0,
+      "wind": 0.0,
+      "expected": {
+        "flightTime": 2.2621654869895376,
+        "range": 51.25545491060433,
+        "apexY": 6.889544952750075,
+        "impactSpeed": 25.466527050228105,
+        "impactAngleDeg": -27.16380803906929
+      }
+    },
+    {
+      "v0": 25.0,
+      "thetaDeg": 45.0,
+      "h0": 1.2,
+      "g": 9.81,
+      "k": 0.0,
+      "wind": 0.0,
+      "expected": {
+        "flightTime": 3.670659782731265,
+        "range": 64.88871059495041,
+        "apexY": 17.127624872579002,
+        "impactSpeed": 25.46652705022811,
+        "impactAngleDeg": -46.04022881238487
+      }
+    },
+    {
+      "v0": 25.0,
+      "thetaDeg": 60.0,
+      "h0": 1.2,
+      "g": 9.81,
+      "k": 0.0,
+      "wind": 0.0,
+      "expected": {
+        "flightTime": 4.468739489244704,
+        "range": 55.85924361555881,
+        "apexY": 25.0914373088685,
+        "impactSpeed": 25.46652705022811,
+        "impactAngleDeg": -60.60416723099798
+      }
+    },
+    {
+      "v0": 25.0,
+      "thetaDeg": 80.0,
+      "h0": 1.2,
+      "g": 9.81,
+      "k": 0.0,
+      "wind": 0.0,
+      "expected": {
+        "flightTime": 5.067683669754249,
+        "range": 21.99985085613219,
+        "apexY": 32.09469643198758,
+        "impactSpeed": 25.466527050228105,
+        "impactAngleDeg": -80.18502296578625
+      }
+    }
+  ],
+  "terminalCheck": {
+    "params": {
+      "v0": 10.0,
+      "thetaDeg": 0.0,
+      "h0": 1000.0,
+      "g": 9.81,
+      "k": 0.04,
+      "wind": 0.0
+    },
+    "expectedImpactSpeed": 15.660459763365825
+  }
+}

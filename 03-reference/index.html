@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>DragLine · 双解弹道校准台</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23071019'/%3E%3Cpath d='M14 46C22 18 40 16 49 30' fill='none' stroke='%233EE0A1' stroke-width='5' stroke-linecap='round'/%3E%3Ccircle cx='49' cy='30' r='4' fill='%23FFB454'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">DL</div>
+      <div class="brand-copy">
+        <h1>DragLine <span>双解弹道校准台</span></h1>
+        <p>Projectile calibration console · quadratic drag · wind · inverse aiming</p>
+      </div>
+    </div>
+    <div class="topmeta" aria-label="实现说明">
+      <span class="chip">RK4 · 1/240 s</span>
+      <span class="chip">0–85° 双解反演</span>
+      <span class="chip chip-live"><i></i>离线运行</span>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <aside class="panel panel-left" aria-label="发射参数面板">
+      <div class="panel-head">
+        <div>
+          <span class="eyebrow">CALIBRATION</span>
+          <h2>发射参数</h2>
+        </div>
+        <span class="tag">12 组工况</span>
+      </div>
+
+      <div class="case-block">
+        <div class="case-head">
+          <label for="caseSelect">工况</label>
+          <span class="mono subtle" id="caseId" data-testid="case-id">—</span>
+        </div>
+        <select id="caseSelect" data-testid="case-select" aria-label="选择校准工况"></select>
+        <div class="case-title" id="caseLabel" data-testid="case-label">—</div>
+        <p class="case-note" id="caseNote" data-testid="case-note">—</p>
+      </div>
+
+      <div class="panel-divider"></div>
+
+      <div class="field">
+        <div class="field-head">
+          <label for="inputV0">初速度 v0</label>
+          <output id="outV0" data-testid="out-v0">25.0 m/s</output>
+        </div>
+        <input id="inputV0" data-testid="input-v0" type="range" min="10" max="40" step="0.5" value="25">
+      </div>
+
+      <div class="field">
+        <div class="field-head">
+          <label for="inputTheta">发射角 θ</label>
+          <output id="outTheta" data-testid="out-theta">35.0°</output>
+        </div>
+        <input id="inputTheta" data-testid="input-theta" type="range" min="0" max="85" step="0.05" value="35">
+      </div>
+
+      <div class="field">
+        <div class="field-head">
+          <label for="inputK">二次阻力 k</label>
+          <output id="outK" data-testid="out-k">0.000 1/m</output>
+        </div>
+        <input id="inputK" data-testid="input-k" type="range" min="0" max="0.05" step="0.001" value="0">
+      </div>
+
+      <div class="field">
+        <div class="field-head">
+          <label for="inputWind">水平风 u</label>
+          <output id="outWind" data-testid="out-wind">0.0 m/s</output>
+        </div>
+        <input id="inputWind" data-testid="input-wind" type="range" min="-10" max="10" step="0.5" value="0">
+      </div>
+
+      <div class="field field-row">
+        <div class="field-half">
+          <label for="inputH0">发射高度 h0</label>
+          <input id="inputH0" data-testid="input-h0" type="range" min="0" max="5" step="0.1" value="0">
+          <output id="outH0" data-testid="out-h0">0.0 m</output>
+        </div>
+        <div class="field-half">
+          <label for="inputG">重力加速度 g</label>
+          <select id="inputG" data-testid="input-g">
+            <option value="9.81">地球 · 9.81</option>
+            <option value="1.62">月球 · 1.62</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="panel-divider"></div>
+
+      <div class="minihead">
+        <span>靶点与挡墙</span>
+        <label class="mini-switch">
+          <input id="wallEnabled" data-testid="input-wall-enabled" type="checkbox">
+          <span>启用挡墙</span>
+        </label>
+      </div>
+
+      <div class="coord-grid">
+        <label>靶点 x<input id="targetX" data-testid="input-target-x" type="number" min="5" max="150" step="0.1" value="50"></label>
+        <label>靶点 y<input id="targetY" data-testid="input-target-y" type="number" min="0.5" max="60" step="0.1" value="2"></label>
+        <label>墙 x<input id="wallX" data-testid="input-wall-x" type="number" min="1" max="150" step="0.1" value="30"></label>
+        <label>墙高 h<input id="wallH" data-testid="input-wall-h" type="number" min="0" max="60" step="0.1" value="10"></label>
+      </div>
+
+      <div class="action-row">
+        <button id="solveButton" data-testid="solve-button" class="btn btn-primary" type="button">反解命中角</button>
+        <button id="resetButton" data-testid="reset-button" class="btn btn-ghost" type="button">重置工况</button>
+      </div>
+      <p class="footnote">发射点固定在 x = 0，高度由 h0 给出；靶点与挡墙也可以直接在画布上拖动。</p>
+    </aside>
+
+    <section class="panel panel-center" aria-label="弹道视图区">
+      <div class="canvas-head">
+        <div>
+          <span class="eyebrow">TRAJECTORY</span>
+          <h2>弹道视图</h2>
+        </div>
+        <div class="legend" aria-label="轨迹图例">
+          <span><i class="swatch current"></i>当前弹道</span>
+          <span><i class="swatch low"></i>低伸解</span>
+          <span><i class="swatch high"></i>高抛解</span>
+          <span><i class="swatch blocked"></i>被挡</span>
+        </div>
+      </div>
+      <div class="canvas-wrap" id="canvasWrap">
+        <canvas id="scene" data-testid="canvas" role="img" aria-label="弹道画布：显示米制坐标网格、发射点、靶点、挡墙、当前弹道与低伸/高抛解。可用左侧数字输入修改靶点与挡墙，也可以直接用指针拖动画布上的靶点或墙顶。"></canvas>
+        <div class="canvas-badge" id="scaleNote" data-testid="scale-note">网格 5 m</div>
+      </div>
+      <div class="canvas-foot">
+        <span>坐标系：x 向右、y 向上 · 单位 m</span>
+        <span>拖动靶点或墙顶可改坐标 · 时间轴可逐帧回放</span>
+      </div>
+    </section>
+
+    <aside class="panel panel-right" aria-label="解算结果面板">
+      <div class="panel-head">
+        <div>
+          <span class="eyebrow">SOLUTION</span>
+          <h2>解算结果</h2>
+        </div>
+        <span class="status-badge" id="status" data-testid="status" data-status="none" aria-live="polite">加载中</span>
+      </div>
+      <p class="status-hint" id="statusHint"></p>
+      <div class="roots" id="roots" data-testid="roots"></div>
+
+      <div class="panel-divider"></div>
+
+      <div class="readout-block">
+        <div class="subhead">
+          <span>当前弹道遥测</span>
+          <span class="mono subtle" id="telemetryT" data-testid="telemetry-t">t = 0.000 s</span>
+        </div>
+        <dl class="readout-grid">
+          <div><dt>x</dt><dd id="telemetryX" data-testid="telemetry-x">0.000 m</dd></div>
+          <div><dt>y</dt><dd id="telemetryY" data-testid="telemetry-y">0.000 m</dd></div>
+          <div><dt>vx</dt><dd id="telemetryVx" data-testid="telemetry-vx">0.000 m/s</dd></div>
+          <div><dt>vy</dt><dd id="telemetryVy" data-testid="telemetry-vy">0.000 m/s</dd></div>
+          <div><dt>速率</dt><dd id="telemetrySpeed" data-testid="telemetry-speed">0.000 m/s</dd></div>
+          <div><dt>速度角</dt><dd id="telemetryAngle" data-testid="telemetry-angle">0.00°</dd></div>
+        </dl>
+      </div>
+
+      <div class="panel-divider"></div>
+
+      <div class="readout-block">
+        <div class="subhead">
+          <span>整段飞行</span>
+          <span class="mono subtle">simulate(θ)</span>
+        </div>
+        <dl class="readout-grid">
+          <div><dt>射程</dt><dd id="metricRange" data-testid="metric-range">—</dd></div>
+          <div><dt>最高点</dt><dd id="metricApex" data-testid="metric-apex">—</dd></div>
+          <div><dt>飞行时间</dt><dd id="metricFlightTime" data-testid="metric-flight-time">—</dd></div>
+          <div><dt>落速</dt><dd id="metricImpactSpeed" data-testid="metric-impact-speed">—</dd></div>
+          <div><dt>落角</dt><dd id="metricImpactAngle" data-testid="metric-impact-angle">—</dd></div>
+        </dl>
+      </div>
+
+      <p class="footnote right-note">数值口径：固定步长 RK4（dt = 1/240 s），事件在步内二分；反解区间 0–85°，网格 0.25°。</p>
+    </aside>
+  </main>
+
+  <footer class="timeline" aria-label="时间轴与导出">
+    <div class="transport">
+      <button id="playToggle" data-testid="play-toggle" class="btn btn-icon" type="button" aria-label="播放当前弹道">播放</button>
+      <button id="stepBack" data-testid="step-back" class="btn btn-ghost btn-small" type="button" title="后退 1/240 s">− 1/240 s</button>
+      <button id="stepForward" data-testid="step-forward" class="btn btn-ghost btn-small" type="button" title="前进 1/240 s">+ 1/240 s</button>
+    </div>
+    <div class="timeline-main">
+      <input id="timeline" data-testid="timeline" type="range" min="0" max="0" step="0.004166666666666667" value="0" aria-label="当前弹道时间轴">
+      <div class="time-line">
+        <span class="mono" id="timeCurrent" data-testid="time-current">0.000 s</span>
+        <span class="mono subtle" id="timeTotal" data-testid="time-total">/ 0.000 s</span>
+      </div>
+    </div>
+    <div class="timeline-actions">
+      <label class="speed-label" for="speed">速度
+        <select id="speed" data-testid="speed">
+          <option value="0.25">0.25×</option>
+          <option value="0.5">0.5×</option>
+          <option value="1" selected>1×</option>
+          <option value="2">2×</option>
+        </select>
+      </label>
+      <button id="exportTrajectory" data-testid="export-trajectory" class="btn btn-ghost btn-small" type="button">导出轨迹 CSV</button>
+      <button id="exportRoots" data-testid="export-roots" class="btn btn-ghost btn-small" type="button">导出解集 CSV</button>
+    </div>
+  </footer>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+  <div id="loadError" class="load-error" hidden></div>
+
+  <script type="module" src="./src/app.js"></script>
+</body>
+</html>

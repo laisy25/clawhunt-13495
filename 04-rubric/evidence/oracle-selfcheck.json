@@ -1,0 +1,79 @@
+{
+  "tool": "04-rubric/oracle.py --self-test",
+  "generatedAt": "2026-12-28T09:11:55.028060+00:00",
+  "environment": {
+    "python": "3.14.0",
+    "platform": "Windows-11-10.0.26300-SP0"
+  },
+  "testedFiles": {
+    "04-rubric/oracle.py": "292a6e69310b9157c7a1dbce25f0e56996be3fa394773bcfc6869f4a6a493740"
+  },
+  "selfTest": {
+    "vacuum": {
+      "maxAbsError": {
+        "range": 1.0018652574217413e-12,
+        "flightTime": 9.015010959956271e-14,
+        "apexY": 1.5631940186722204e-13,
+        "impactSpeed": 7.105427357601002e-15,
+        "impactAngle": 2.3092638912203256e-14
+      },
+      "rows": [
+        {
+          "thetaDeg": 10.0,
+          "range": 1.5631940186722204e-13,
+          "flightTime": 3.9968028886505635e-15,
+          "apexY": 2.6645352591003757e-15,
+          "impactSpeed": 3.552713678800501e-15,
+          "impactAngle": 2.3092638912203256e-14
+        },
+        {
+          "thetaDeg": 25.0,
+          "range": 7.744915819785092e-13,
+          "flightTime": 1.2434497875801753e-14,
+          "apexY": 2.220446049250313e-14,
+          "impactSpeed": 0.0,
+          "impactAngle": 1.4210854715202004e-14
+        },
+        {
+          "thetaDeg": 45.0,
+          "range": 9.237055564881302e-13,
+          "flightTime": 9.015010959956271e-14,
+          "apexY": 8.171241461241152e-14,
+          "impactSpeed": 3.552713678800501e-15,
+          "impactAngle": 7.105427357601002e-15
+        },
+        {
+          "thetaDeg": 60.0,
+          "range": 1.0018652574217413e-12,
+          "flightTime": 8.526512829121202e-14,
+          "apexY": 1.2789769243681803e-13,
+          "impactSpeed": 3.552713678800501e-15,
+          "impactAngle": 0.0
+        },
+        {
+          "thetaDeg": 80.0,
+          "range": 1.3855583347321954e-13,
+          "flightTime": 5.3290705182007514e-14,
+          "apexY": 1.5631940186722204e-13,
+          "impactSpeed": 7.105427357601002e-15,
+          "impactAngle": 0.0
+        }
+      ]
+    },
+    "terminal": {
+      "impactSpeed": 15.660459763365655,
+      "terminalSpeed": 15.660459763365825,
+      "absError": 1.7053025658242404e-13,
+      "flightTime": 65.06924513142587
+    },
+    "convergence": {
+      "dtCoarse": 0.004166666666666667,
+      "dtFine": 0.0005208333333333333,
+      "rangeAbsDiff": 3.8340886021615006e-11,
+      "flightTimeAbsDiff": 1.7830181775480014e-12,
+      "apexYAbsDiff": 2.0236257114447653e-11,
+      "impactSpeedAbsDiff": 4.902744876744691e-12
+    }
+  },
+  "exitCode": 0
+}
